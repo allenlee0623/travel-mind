@@ -1,0 +1,2602 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>旅遊規劃實戰情境自我測試｜5天4夜國外自由行</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta palette & tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --border-featured: #c98a6b;
+      --border-emerald: #b5d6c9;
+      --border-btn-secondary: #c4b29e;
+
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f4ead6;
+      --on-secondary-container: #634312;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fae5e5;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Traditional Chinese first, paired with Terracotta voices) */
+      --font-headline: 'Noto Serif TC', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-numeral: 'Cormorant Garamond', 'Noto Serif TC', serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-bar: 4px 4px 0 0;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+      --focus-ring-shadow: 0 0 0 3px rgb(184 74 36 / 0.28);
+      --selected-option-shadow: 0 0 0 2px var(--primary), 0 6px 20px rgb(184 74 36 / 0.12);
+
+      /* 3. Shared semantic, scale, spacing, and motion tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Focused Tool type scale */
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.65rem);
+      --headline-size: clamp(1.3rem, 1.12rem + 0.65vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset -- required */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring-shadow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header */
+    .hero-header {
+      padding-top: var(--space-sm);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .kicker-meta {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+      padding-inline: var(--space-2xs);
+    }
+
+    .hero-lede {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Riad arch overview cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+
+    .arch-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .arch-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+      line-height: 1.25;
+    }
+
+    .arch-desc {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .arch-figure {
+      font-family: var(--font-numeral);
+      font-size: 2.35rem;
+      font-weight: 600;
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .arch-figure small {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    /* Badges */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--border-featured);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--border-btn-secondary);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn-ghost {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.86rem;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .btn-ghost.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--border-featured);
+      color: var(--on-primary-container);
+    }
+
+    /* Main interactive quiz shell */
+    .section-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .tonal-band {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      margin-bottom: var(--space-lg);
+    }
+
+    .progress-summary {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .progress-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .progress-count {
+      font-family: var(--font-numeral);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-xs);
+      width: 100%;
+    }
+
+    .progress-pip {
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+      border: none;
+      padding: 0;
+    }
+
+    .progress-pip.is-answered-a { background: var(--data-1); }
+    .progress-pip.is-answered-b { background: var(--data-2); }
+    .progress-pip.is-answered-c { background: var(--data-3); }
+    .progress-pip.is-current {
+      box-shadow: 0 0 0 2px var(--on-surface);
+      transform: scaleY(1.35);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .select-control {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .select-control:focus-visible {
+      border-color: var(--primary);
+    }
+
+    /* Two-column quiz layout */
+    .quiz-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .question-nav-panel {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .dim-nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .dim-nav-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .dim-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: var(--rounded-full);
+      margin-right: var(--space-xs);
+    }
+    .dim-dot-a { background: var(--data-1); }
+    .dim-dot-b { background: var(--data-2); }
+    .dim-dot-c { background: var(--data-3); }
+
+    .q-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .q-pill {
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      background: var(--surface-container-low);
+      font-weight: 600;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .q-pill:hover {
+      background: var(--surface-container-high);
+    }
+
+    .q-pill.is-answered {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--border-emerald);
+    }
+
+    .q-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .quiz-hint-box {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Question stage */
+    .question-stage {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: stageFadeIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes stageFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-number-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .q-scenario {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .option-card {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .option-card:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+
+    .option-card.is-selected {
+      background: var(--primary-container);
+      box-shadow: var(--selected-option-shadow);
+    }
+
+    .option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-top: var(--space-2xs);
+      flex-shrink: 0;
+    }
+
+    .option-card.is-selected .option-key {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-text {
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: var(--on-surface);
+    }
+
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    .stage-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* All-questions list mode */
+    .all-questions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .dim-section-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    /* Results & diagnostics */
+    .results-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .pending-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .pending-card h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0;
+    }
+
+    .pending-card p {
+      margin: 0;
+      max-width: 56ch;
+      color: var(--on-surface-variant);
+    }
+
+    .archetype-banner {
+      background: var(--primary-container);
+      border: 1px solid var(--border-featured);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .archetype-name {
+      font-family: var(--font-headline);
+      font-size: clamp(1.55rem, 1.25rem + 1vw, 2.1rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      line-height: 1.22;
+    }
+
+    .archetype-desc {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 60ch;
+      color: var(--on-surface);
+      line-height: 1.68;
+    }
+
+    .plog-note {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--on-primary-container);
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    .archetype-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    .inline-status-msg {
+      font-size: 0.84rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    /* Viz Grid */
+    .viz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .viz-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .viz-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .radar-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 270px;
+    }
+
+    .radar-svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* Spectrum bars */
+    .spectrum-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      justify-content: center;
+      flex: 1;
+    }
+
+    .spectrum-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .spectrum-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .spectrum-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    .spectrum-score {
+      font-family: var(--font-numeral);
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .spectrum-track {
+      position: relative;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      display: grid;
+      grid-template-columns: 37.5% 31.25% 31.25%;
+      overflow: visible;
+      border: var(--warm-hairline);
+    }
+
+    .zone-low {
+      background: var(--surface-container);
+      border-radius: var(--rounded-full) 0 0 var(--rounded-full);
+      border-right: 1px dashed var(--outline);
+    }
+
+    .zone-mid {
+      background: var(--tertiary-container);
+      border-right: 1px dashed var(--outline);
+    }
+
+    .zone-high {
+      background: var(--primary-container);
+      border-radius: 0 var(--rounded-full) var(--rounded-full) 0;
+    }
+
+    .spectrum-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      border: 3px solid var(--on-primary);
+      box-shadow: var(--soft-shadow-raised);
+      transition: left var(--dur-long) var(--ease-out);
+    }
+
+    .spectrum-marker.marker-a { background: var(--data-1); }
+    .spectrum-marker.marker-b { background: var(--data-2); }
+    .spectrum-marker.marker-c { background: var(--data-3); }
+
+    .spectrum-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Detailed Dimension Cards */
+    .analysis-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .analysis-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .analysis-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .analysis-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .analysis-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .analysis-score-pill {
+      font-family: var(--font-numeral);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .analysis-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    @container (max-width: 620px) {
+      .analysis-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .insight-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+    }
+
+    .insight-box.is-strategy {
+      background: var(--tertiary-container);
+      border-left-color: var(--tertiary);
+    }
+
+    .insight-heading {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .insight-box p,
+    .insight-box ul {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .insight-box ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Band comparison disclosure */
+    .band-disclosure {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-sm);
+    }
+
+    .band-disclosure summary {
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--secondary);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+    }
+
+    .band-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-sm);
+      font-size: 0.88rem;
+    }
+
+    .band-table th {
+      text-align: left;
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .band-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .band-table tr.is-current-row {
+      background: var(--primary-container);
+      font-weight: 500;
+    }
+
+    /* Action Prescription Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .phase-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .phase-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+      min-height: 44px;
+    }
+
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: var(--space-2xs);
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.is-done span {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    /* Review table */
+    .review-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .review-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+
+    .review-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .review-table th {
+      background: var(--surface-container);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .review-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+    }
+
+    .score-chip {
+      display: inline-block;
+      min-width: 48px;
+      text-align: center;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Footer sources */
+    .sources-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    .sources-footer h2 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 820px) {
+      .quiz-workspace {
+        grid-template-columns: 1fr;
+      }
+      .archetype-banner {
+        grid-template-columns: 1fr;
+      }
+      .archetype-actions {
+        align-items: flex-start;
+      }
+      .viz-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .section-panel,
+      .tonal-band,
+      .question-stage,
+      .archetype-banner {
+        padding: var(--space-md);
+      }
+      .option-card {
+        padding: var(--space-md);
+        gap: var(--space-sm);
+      }
+      .toolbar-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <div class="kicker-row">
+        <span>自助旅遊規劃實戰工作坊 · 課前自我認識</span>
+        <span class="kicker-meta">情境設定：5天4夜國外自由行｜共 12 題｜約 3 分鐘</span>
+      </div>
+      <h1 class="title">旅遊規劃實戰情境<em>自我測試</em></h1>
+      <p class="hero-lede">
+        排行程之前，先認識自己面對「不確定性」與「大量選項」的真實反應。請依照你的直覺回答以下 12 個 5 天 4 夜自由行實戰情境——這不是性格診斷，沒有好壞對錯，作答只留在你的個人學習紀錄中，協助你打造更順手的規劃策略。
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ 三大核心決策維度 ◆</div>
+
+      <section class="card-grid" aria-label="三大測驗維度說明">
+        <article class="arch-card">
+          <div class="arch-kicker">DIMENSION A · 第 1–4 題</div>
+          <h2 class="arch-title">決斷力</h2>
+          <p class="arch-desc">資訊不完美時，能否設定停損點、選出方向並放下比較。</p>
+          <span class="badge-terracotta">選擇過載 vs. 夠好就好</span>
+        </article>
+        <article class="arch-card is-featured">
+          <div class="arch-kicker">DIMENSION B · 第 5–8 題</div>
+          <h2 class="arch-title">風險承擔</h2>
+          <p class="arch-desc">面對行程留白、未知路線或突發變故時的心理彈性。</p>
+          <span class="badge-emerald">熟悉安穩 vs. 探索冒險</span>
+        </article>
+        <article class="arch-card">
+          <div class="arch-kicker">DIMENSION C · 第 9–12 題</div>
+          <h2 class="arch-title">資訊安全感</h2>
+          <p class="arch-desc">行前功課要查到什麼細緻程度，心裡才真正覺得踏實。</p>
+          <span class="badge-brass">海量精算 vs. 70% 門檻</span>
+        </article>
+      </section>
+    </header>
+
+    <!-- Quiz Workspace -->
+    <section class="section-panel" aria-label="測驗作答區">
+      <div class="quiz-toolbar">
+        <div class="progress-summary">
+          <div class="progress-label-row">
+            <span class="progress-title">作答進度與題目導覽</span>
+            <span class="progress-count" id="progress-count">0 / 12 題</span>
+          </div>
+          <div class="progress-track" id="progress-track" role="navigation" aria-label="題目進度條"></div>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="field-group">
+            <label class="field-label" for="preset-select">快速體驗課堂示範個案</label>
+            <select class="select-control" id="preset-select" onchange="loadPresetProfile(this.value)">
+              <option value="">—— 自行作答 ——</option>
+              <option value="cautious">示範個案：謹慎精算小旅人（A偏低・B偏低・C偏低）</option>
+              <option value="balanced">示範個案：中庸彈性領航員（A中・B中・C中）</option>
+              <option value="spontaneous">示範個案：直覺系冒險派（A高・B高・C高）</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-ghost is-active" id="mode-focus-btn" onclick="setViewMode('focus')">逐題專注</button>
+          <button type="button" class="btn btn-ghost" id="mode-all-btn" onclick="setViewMode('all')">展開全 12 題</button>
+          <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="handleResetQuiz(this)">重新測驗</button>
+        </div>
+      </div>
+
+      <!-- Focus Mode -->
+      <div class="quiz-workspace" id="focus-workspace">
+        <aside class="question-nav-panel" aria-label="各維度題號切換">
+          <div class="dim-nav-group">
+            <div class="dim-nav-header">
+              <span><span class="dim-dot dim-dot-a"></span>A 決斷力</span>
+              <span id="nav-count-a">0/4</span>
+            </div>
+            <div class="q-pill-grid" id="nav-pills-a"></div>
+          </div>
+
+          <div class="dim-nav-group">
+            <div class="dim-nav-header">
+              <span><span class="dim-dot dim-dot-b"></span>B 風險承擔</span>
+              <span id="nav-count-b">0/4</span>
+            </div>
+            <div class="q-pill-grid" id="nav-pills-b"></div>
+          </div>
+
+          <div class="dim-nav-group">
+            <div class="dim-nav-header">
+              <span><span class="dim-dot dim-dot-c"></span>C 資訊安全感</span>
+              <span id="nav-count-c">0/4</span>
+            </div>
+            <div class="q-pill-grid" id="nav-pills-c"></div>
+          </div>
+
+          <p class="quiz-hint-box">
+            小提醒：可使用鍵盤數字鍵 <strong>1、2、3</strong> 快速選題，或隨時點擊上方題號修改答案。
+          </p>
+        </aside>
+
+        <div class="question-stage" id="question-stage" aria-live="polite"></div>
+      </div>
+
+      <!-- All Questions List Mode -->
+      <div class="all-questions-stack is-hidden" id="all-workspace"></div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results-section" aria-label="測驗結果與補強策略">
+      <!-- Pending State -->
+      <div class="pending-card" id="results-pending">
+        <span class="badge-brass">等待完成作答</span>
+        <h2>完成 12 題情境測驗，立即解鎖你的決策畫像</h2>
+        <p id="pending-text">
+          目前尚有 12 題未作答。請依直覺選出最貼近你規劃「5天4夜國外自由行」的真實習慣，完成後系統將自動計算 A、B、C 三大維度總分（4–9、10–14、15–20 分區間），並提供心理盲點解析與行前補強建議。
+        </p>
+        <button type="button" class="btn btn-primary" onclick="jumpToNextUnanswered()">前往第一題未作答題目</button>
+      </div>
+
+      <!-- Populated Diagnostic Dashboard -->
+      <div class="is-hidden" id="results-populated">
+        <div class="tonal-band">
+          <div class="archetype-banner">
+            <div>
+              <span class="badge-terracotta" id="archetype-tag">綜合決策原型</span>
+              <h2 class="archetype-name" id="archetype-title">——</h2>
+              <p class="archetype-desc" id="archetype-summary">——</p>
+              <p class="plog-note" id="plog-caveat">
+                動態光譜提醒（Plog 旅遊心理學）：這份結果反映你「此刻」對自由行的慣性反應，而非終身標籤。旅伴組合、目的地熟悉度與預算都會讓你彈性移動位置。
+              </p>
+            </div>
+            <div class="archetype-actions">
+              <button type="button" class="btn btn-primary" onclick="downloadReport()">匯出個人診斷報告 (.txt)</button>
+              <button type="button" class="btn btn-secondary" onclick="copyReportSummary()">複製文字摘要</button>
+              <span class="inline-status-msg" id="export-status" role="status"></span>
+            </div>
+          </div>
+
+          <div class="ornament-rule" aria-hidden="true">◆ 各維度分數區間總覽（滿分 20 分） ◆</div>
+
+          <!-- Three Arch Score Tiles -->
+          <div class="card-grid" id="score-tiles-grid"></div>
+        </div>
+
+        <!-- Visual Charts: Triangle Radar + Continuum Bars -->
+        <div class="viz-grid">
+          <article class="viz-card">
+            <h3>三維度平衡雷達圖</h3>
+            <div class="radar-wrap">
+              <svg class="radar-svg" id="radar-svg" viewBox="0 0 320 290" role="img" aria-label="決斷力、風險承擔與資訊安全感三維度雷達圖"></svg>
+            </div>
+          </article>
+
+          <article class="viz-card">
+            <h3>維度光譜落點（4–9 / 10–14 / 15–20 區間）</h3>
+            <div class="spectrum-list" id="spectrum-list"></div>
+          </article>
+        </div>
+
+        <!-- Detailed Psychological Blind Spots & Strategies -->
+        <section class="analysis-stack" id="analysis-stack" aria-label="各維度心理盲點解析與補強策略"></section>
+
+        <!-- Custom 5-Day-4-Night Action Prescription -->
+        <section class="tonal-band" aria-label="個人化 5天4夜行前行動處方箋">
+          <div class="analysis-header">
+            <div class="analysis-title-group">
+              <h2 class="analysis-title">為你客製的「5天4夜」補強行動清單</h2>
+              <span class="badge-emerald" id="checklist-progress-badge">已完成 0 / 6</span>
+            </div>
+            <span class="kicker-meta">依你的三大維度落點自動生成，勾選狀態會自動保存</span>
+          </div>
+          <div class="checklist-grid" id="action-checklist-grid"></div>
+        </section>
+
+        <!-- Answer Review Drawer -->
+        <section class="section-panel" aria-label="12 題作答與計分回顧">
+          <div class="review-controls">
+            <div>
+              <h2 class="analysis-title">作答明細與單題計分對照</h2>
+              <p class="arch-desc" style="margin: var(--space-xs) 0 0 0;">點擊「調整」可回到該題修改選項，上方圖表與建議會即時重新計算。</p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="toggle-review-btn" onclick="toggleReviewTable()">展開 12 題明細</button>
+          </div>
+          <div class="review-table-wrap is-hidden" id="review-table-wrap">
+            <table class="review-table">
+              <thead>
+                <tr>
+                  <th>題號</th>
+                  <th>維度</th>
+                  <th>情境主題</th>
+                  <th>你的選擇</th>
+                  <th>計分</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="review-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <h2>理論架構與課程參考來源</h2>
+      <p>
+        本自我測試架構與補強策略整合自決策心理學與旅遊行為研究：Barry Schwartz《The Paradox of Choice》（最大化者與滿足者、選擇過載與決策疲勞）；Sheena Iyengar 與 Mark Lepper 的選擇飽和研究；Farnam Street 整理之「可逆與不可逆決策（雙向門 vs. 單向門）」、70% 確定性門檻與 STOP／LOP／KNOW 原則；Malcolm Gladwell《Blink》對過度資訊干擾判斷之討論；Brian Christian 與 Tom Griffiths《Algorithms to Live By》的「37% 最佳停止法則」；Stanley Plog 旅遊者心理類型連續光譜（冒險型、中庸型、依賴型）及其後續實證檢討；以及 Marvin Zuckerman 刺激尋求理論與前景理論（損失規避與漸進式暴露）。
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        dim: `A`,
+        dimName: `決斷力`,
+        title: `機票與住宿比價的「停損點」`,
+        scenario: `你正在規劃 5 天 4 夜的國外自由行，已經看了 15 家交通便利、評價 4.3 分以上的飯店，其中有 2 家完全符合預算與條件，但你心裡總覺得「會不會下一頁還有更便宜、離車站更近的」。此時你的做法是？`,
+        options: [
+          { score: 1, text: `繼續開分頁比較 30 家以上，甚至把前幾天看過的價格做成表格，直到確定找到「CP 值最高的第一名」才敢下訂。` },
+          { score: 3, text: `先用 3 個核心條件（預算、近地鐵、評價）篩過一輪，再多看 3–5 家當對照；若沒看到明顯更好的，就從這 2 家選一間訂。` },
+          { score: 5, text: `既然已完全符合核心需求且方案合理，立刻下訂其中一間並關掉訂房網站，把心力留給接下來的行程安排。` }
+        ]
+      },
+      {
+        id: 2,
+        dim: `A`,
+        dimName: `決斷力`,
+        title: `Day 2 晚餐與排隊名店的取捨`,
+        scenario: `出發前兩週整理美食清單時，某個熱門商圈同時有 6 家超高分餐廳讓你心動，但 5 天 4 夜的晚餐扣打只有 4 餐，同團旅伴又表示「都交給你決定」。這時你會怎麼選？`,
+        options: [
+          { score: 5, text: `直接拍板選一家最符合口味、動線最順路的放進行程，心裡清楚「這趟沒吃到的，留給下次再來就好」。` },
+          { score: 3, text: `挑出 2–3 家順路且料理種類不重複的當候選名單，等當天看逛街進度與現場排隊狀況再決定吃哪一家。` },
+          { score: 1, text: `反覆猶豫好幾天，不斷搜尋最新負評與排隊實況，擔心選錯一間就浪費了出國寶貴的一餐，遲遲無法定案。` }
+        ]
+      },
+      {
+        id: 3,
+        dim: `A`,
+        dimName: `決斷力`,
+        title: `「雙向門」小決定的反應速度`,
+        scenario: `距離出發還有一個月，你發現當地有一日周遊券與單程刷卡兩種搭車方式，價差大概落在新台幣 150 元左右，但必須把 5 天內每段車資都精算出來才能確定誰比較省。你會怎麼處理？`,
+        options: [
+          { score: 3, text: `花 10 分鐘套用主要兩天的核心景點粗算一下車資，抓個大方向就拍板，不去糾結細微的零頭差異。` },
+          { score: 5, text: `快速掃過大概路線就直接選單程刷卡（或直接買周遊券），反正金額落差有限，不值得花一小時精算這 150 元。` },
+          { score: 1, text: `把 5 天所有可能搭到的每一站車資全部查出來加總比對，非得算出最划算的完美組合才肯放心。` }
+        ]
+      },
+      {
+        id: 4,
+        dim: `A`,
+        dimName: `決斷力`,
+        title: `下訂後看到「更優惠選項」的心態`,
+        scenario: `你已經訂好一間不可退費的特色旅宿，隔天滑手機時卻意外看到另一家裝潢更美、總價還便宜 500 元的飯店釋出特價。這時你的第一反應是？`,
+        options: [
+          { score: 1, text: `感到非常懊惱，接下來幾天一直忍不住重算自己「虧了多少」，甚至開始懷疑自己是不是太早做決定。` },
+          { score: 5, text: `看過就算了，認定「當時在已知資訊下已做出好選擇」，立刻把注意力轉回期待這趟旅程本身。` },
+          { score: 3, text: `心裡有點可惜，但會找一下原本這間的優勢（如房間較大或評論更穩），說服自己後慢慢放下這件事。` }
+        ]
+      },
+      {
+        id: 5,
+        dim: `B`,
+        dimName: `風險承擔`,
+        title: `抵達當地後的「空白留白時間」`,
+        scenario: `規劃 5 天 4 夜的每日行程表時，第 3 天下午剛好出現一段 3 小時的空檔，你的排法比較接近哪一種？`,
+        options: [
+          { score: 3, text: `先在地圖上標記 1–2 個感興趣的街區或咖啡館當參考點，到了現場再依當天的體力與天氣決定要不要去。` },
+          { score: 1, text: `一定要把這 3 小時填滿具體景點、備案餐廳與精確車班，甚至連下雨的室內替代方案都先寫進表格才安心。` },
+          { score: 5, text: `刻意把這 3 小時保留成空白，打算到當地街頭隨興散步、看到有趣的巷弄或小店就走進去，享受不照表操課的驚喜。` }
+        ]
+      },
+      {
+        id: 6,
+        dim: `B`,
+        dimName: `風險承擔`,
+        title: `語言不通與陌生轉乘的心理壓力`,
+        scenario: `這趟自由行有一個你想去的郊區小鎮，需要搭當地公車轉乘一次，而且網路上中文遊記很少、站牌可能沒有英文標示。你的選擇傾向是？`,
+        options: [
+          { score: 1, text: `果斷放棄這個小鎮，改去市區地鐵直達、中文資訊豐富又清楚的熱門觀光區，確保整趟零迷路風險。` },
+          { score: 3, text: `還是想去，但會先確認當地的翻譯工具、叫車方式與回程末班車時間，確定「最壞情況也能叫車回市區」就出發。` },
+          { score: 5, text: `覺得這種未知感正是自由行最好玩的地方，就算走錯路或跟當地人比手畫腳問路，也是很難忘的旅行記憶。` }
+        ]
+      },
+      {
+        id: 7,
+        dim: `B`,
+        dimName: `風險承擔`,
+        title: `行程中遇上突發狀況的即時反應`,
+        scenario: `想像第 2 天早上，你滿心期待抵達當地人氣景點，卻發現臨時維修休館，原本排好的整個午前動線瞬間被打亂。此時你內心的感受比較像？`,
+        options: [
+          { score: 5, text: `稍微驚訝一下，馬上打開地圖看看附近有什麼公園、市場或咖啡廳，把這當作改寫行程的新轉折，心情很快平復。` },
+          { score: 3, text: `一開始有點慌張與失落，花幾分鐘深呼吸並滑手機找替代方案，確認下午的重點行程不受影響後就能接受。` },
+          { score: 1, text: `整個人瞬間焦慮起來，覺得精心安排的完美節奏全毀了，接下來半天都很難專心享受眼前的風景。` }
+        ]
+      },
+      {
+        id: 8,
+        dim: `B`,
+        dimName: `風險承擔`,
+        title: `住宿與餐飲選擇的「熟悉 vs. 冒險」`,
+        scenario: `挑選 5 天 4 夜的住宿與用餐安排時，下列哪個策略最符合你真實的心理舒適區？`,
+        options: [
+          { score: 3, text: `前兩晚先住交通超方便的連鎖飯店建立安全感，後兩晚或幾餐再嘗試口碑不錯的在地小旅宿或巷弄食堂。` },
+          { score: 1, text: `優先選連鎖飯店品牌或台灣旅客常住的熱門區住宿，餐廳也挑有中文菜單與大量好評的店家，踩雷機率越低越好。` },
+          { score: 5, text: `刻意避開觀光客扎堆的連鎖店，優先找當地人常去的特色民宿或全當地語小店，就算偶爾點錯菜踩一點雷也沒關係。` }
+        ]
+      },
+      {
+        id: 9,
+        dim: `C`,
+        dimName: `資訊安全感`,
+        title: `行前做功課的「資料飽和點」`,
+        scenario: `距離出發還有 3 週，你已經確認好機票、住宿、機場交通與每天的主景點，但網路上還有幾百支最新 Vlog 與攻略文章沒看完。接下來你會？`,
+        options: [
+          { score: 1, text: `總覺得沒看完最新影片就會漏掉「必去隱藏版」或「最新避坑情報」，每天睡前還是繼續滑一兩小時攻略，越看越焦慮。` },
+          { score: 3, text: `只針對還沒確定的少數細節（例如機場退稅動線或預約規定）補查資料，確認核心沒問題後就停止海量搜尋。` },
+          { score: 5, text: `覺得核心架構（住、行、主景點）掌握到七成就夠了，剩下的細節等出發前兩天甚至到了當地再現場查地圖就好。` }
+        ]
+      },
+      {
+        id: 10,
+        dim: `C`,
+        dimName: `資訊安全感`,
+        title: `出發前行程表的精細程度`,
+        scenario: `整理這趟 5 天 4 夜的個人行程筆記（Notion、試算表或手機備忘錄）時，你的紀錄風格最接近哪一種？`,
+        options: [
+          { score: 5, text: `只存一份極簡清單：每天寫 1–2 個大方向、住宿地址與訂票憑證截圖，其餘時間表完全不寫死。` },
+          { score: 1, text: `精確到「09:15 抵達車站、09:28 轉乘月台、步行 6 分鐘到店門口」，甚至把重要路口的街景截圖都貼進筆記。` },
+          { score: 3, text: `寫出上午／下午／晚上的主題區塊與主要交通方式，附上幾個備選餐廳連結，但保留 ±1 小時的彈性空間。` }
+        ]
+      },
+      {
+        id: 11,
+        dim: `C`,
+        dimName: `資訊安全感`,
+        title: `面對網路「兩極評價」的判斷方式`,
+        scenario: `你很想去某個排進 Day 4 的體驗行程，90% 的人都給五星好評，但你剛好滑到 2 則負評說「現場動線混亂、工作人員態度冷淡」。這時你會怎麼做？`,
+        options: [
+          { score: 3, text: `點進去看負評發生的時間與原因（例如是否剛好遇上連假尖峰），評估避開人潮就能解決的話，就照原計畫前往。` },
+          { score: 5, text: `認為任何熱門地點本來就會有少數負評，看過重點提醒（如早點到場）就夠了，不會因此推翻原本的決定。` },
+          { score: 1, text: `立刻產生動搖，花時間再去搜遍各大論壇的負評，試圖找出「100% 保證不會踩雷」的證據，甚至想把整段行程刪掉重排。` }
+        ]
+      },
+      {
+        id: 12,
+        dim: `C`,
+        dimName: `資訊安全感`,
+        title: `出發前一晚的「確認焦慮度」`,
+        scenario: `出發前一晚行李已經收好，護照、網卡、保險與訂房憑證也都確認無誤。上床睡覺前，你的心態最接近以下哪種狀態？`,
+        options: [
+          { score: 1, text: `腦中不斷反覆檢查「會不會漏查某個新規定？某段車沒趕上怎麼辦？」，甚至又打開手機再核對一次明天首班車與天氣。` },
+          { score: 3, text: `確認最核心的三樣東西（護照、付款工具、第一晚住宿憑證）都在隨身包後，雖有一點緊張期待，但能順利關燈休息。` },
+          { score: 5, text: `心想「只要護照和信用卡在身上，其他忘了帶或沒查到的事，到當地都能靠手機或花點小錢解決」，倒頭就睡。` }
+        ]
+      }
+    ];
+
+    const DIMENSION_CONTENT = {
+      A: {
+        name: `決斷力`,
+        subtitle: `面對選擇過載與不完美資訊的定案能力`,
+        colorToken: `var(--data-1)`,
+        bands: {
+          low: {
+            range: `4–9 分`,
+            label: `完美主義徘徊期（最大化者傾向）`,
+            badgeClass: `badge-terracotta`,
+            summary: `習慣把大量選項攤開比較到極致，想找出「絕對最划算、絕不後悔」的第一名。`,
+            blindSpot: `容易陷入「選擇的悖論（Paradox of Choice）」與選擇過載。當住宿與餐廳選項過多時，大腦會在反覆比價中產生「決策疲勞」，不僅耗盡行前體力，還常把可輕易更改的「雙向門小決定」（如哪餐吃什麼、差價 150 元的交通券）當成不可逆的大決定來焦慮，並在下訂後因為想像中的機會成本而懊惱。`,
+            strategies: [
+              `改用「滿足者（Satisficer）」策略：訂房或選餐廳前先訂出 3 條及格線（如距車站 8 分鐘內、評分 4.2+、預算上限），只要同時達標就納入候選，不再追逐虛幻的「全網最佳」。`,
+              `套用「37% 最佳停止法則」：若給自己 10 天找飯店，前 4 天（約 37%）純瀏覽建立品質基準、不急著下訂；第 5 天起只要遇見優於前 4 天基準的房源就立刻拍板。`,
+              `練習區分單向門 vs. 雙向門：不可退機票慢慢想；餐廳、車資差額小的小決定，達到 70% 把握就先選，把寶貴心力留給旅程本身。`
+            ]
+          },
+          mid: {
+            range: `10–14 分`,
+            label: `理性權衡實務派（情境切換型）`,
+            badgeClass: `badge-emerald`,
+            summary: `懂得用核心條件縮小範圍，多數時刻能在比較與定案之間抓到平衡點。`,
+            blindSpot: `整體決策節奏健康，但遇到「高單價飯店」或「旅伴都說隨便、要你決定」的關鍵節點時，偶爾仍會浮現「再多看兩家比較保險」的微拖延，導致熱門房源或預約名額在猶豫間悄悄流失（違反 LOP 原則：即將失去機會時應立即決斷）。`,
+            strategies: [
+              `替中小型決定設定「15 分鐘計時器」：挑選餐廳或票券時，計時響起就從手邊前兩名直接擇一，避免無意識陷入長尾比較。`,
+              `善用「二階決策（Second-Order Decisions）」：預先立下固定個人規則（例如：「500 元以內價差一律買便利性」、「熱門店排隊超過 35 分鐘立刻改吃備案」），把重複思考自動化。`
+            ]
+          },
+          high: {
+            range: `15–20 分`,
+            label: `果斷拍板行動派（70% 確定性門檻）`,
+            badgeClass: `badge-brass`,
+            summary: `極擅長見好就收，條件達標便能快速下訂並放下對未選選項的懸念。`,
+            blindSpot: `在日常小決定上這是極高的行動優勢，但面對「不可逆的單向門大決定（Type 1）」——例如不可退改的長程機票、旺季連住四晚的偏遠住宿、或高強度的跨城轉乘——有時可能因為拍板太快，漏看轉機風險、公休限制或同行旅伴的體力負荷。`,
+            strategies: [
+              `不可逆決定強制「冷卻 24 小時」：凡是無法免費取消或總金額高的項目，遵循「不可逆決定越晚拍板越好」的原則，隔天睡醒再確認一次限制條款後才刷卡。`,
+              `利用「免費取消」把單向門變雙向門：先快速鎖定一間可免費取消的保底住宿，既滿足你的行動節奏，又替自己保留事後微調的彈性。`
+            ]
+          }
+        }
+      },
+      B: {
+        name: `風險承擔`,
+        subtitle: `面對未知路線、留白與突發變故的心理彈性`,
+        colorToken: `var(--data-2)`,
+        bands: {
+          low: {
+            range: `4–9 分`,
+            label: `穩健防護優先型（高確定性需求）`,
+            badgeClass: `badge-terracotta`,
+            summary: `偏好直達交通、口碑穩定與明確備案，把不確定性降到最低才感到踏實。`,
+            blindSpot: `受前景理論中的「損失規避」影響，大腦對迷路、語言不通或行程落空的威脅感會被放大。為了防範失控，往往把 5 天 4 夜排得密不透風，反而讓一處延誤引發連鎖焦慮；甚至因為過度迴避未知，放棄了自己其實很想去的地方（造成「渴望目的地」與「實際選擇」的落差）。`,
+            strategies: [
+              `練習「漸進式暴露（Calibrated Exposure）」：不需要整趟冒險！前 3 天維持高安全感配置，僅在第 3 或第 4 天下午刻意留出 2 小時「不寫死空白時段」，從低風險小嘗試累積「出狀況也能自己處理」的自信。`,
+              `用「最低保底線」取代厚重備案：只需確認最壞情況的退路（例如：當地叫車 App、足夠搭計程車的備用金、飯店地址截圖），擁有控制感後就能放心走出標準觀光線。`
+            ]
+          },
+          mid: {
+            range: `10–14 分`,
+            label: `彈性平衡旅人（Plog 中庸光譜）`,
+            badgeClass: `badge-emerald`,
+            summary: `在「熟悉安全網」與「新鮮探索欲」之間取得舒適平衡，懂得先穩住大局再局部探索。`,
+            blindSpot: `根據 Plog 旅遊心理學後續研究，旅人的風險偏好會隨「旅伴組合、疲勞度與旅行目的」劇烈移動。你自己能接受局部隨性，但若同行旅伴偏向極端穩健或極端冒險，未在行前對齊「突發應變共識」，現場臨時改動時仍容易產生節奏摩擦。`,
+            strategies: [
+              `實行「1 個錨點＋自由衛星」排法：每天只鎖死 1 個必須準點或搶票的核心大錨點，前後時段列為可隨時抽換的衛星街區，保有彈性又不失方向。`,
+              `行前先對齊旅伴的「容錯底線」：出發前先講好遇到休館或大雨時的優先策略（立刻進室內咖啡廳放空，或直接轉進下一站），現場就不必花情緒內耗溝通。`
+            ]
+          },
+          high: {
+            range: `15–20 分`,
+            label: `探索導向冒險家（Plog 冒險光譜）`,
+            badgeClass: `badge-brass`,
+            summary: `將未知、迷路與臨場變動視為自由行的樂趣來源，面對突發事件復原力極強。`,
+            blindSpot: `高刺激尋求（Sensation Seeking）雖讓旅程充滿驚喜，但有時會低估現實中的硬限制（例如郊區公車末班車時間、旺季沒預約當場無法入場、或高估連走五天的體力消耗）。若同行旅伴風險耐受度較低，過度隨性也會讓對方陷入高度不安。`,
+            strategies: [
+              `守住「3 條不可妥協的安全底線」：即使全程隨興，行前也務必鎖死三件事——機場來回末班接駁、首晚落腳處、以及必須提前預約的唯一必去場館。`,
+              `替旅伴製造「可預測節點」：如果是多人同行，每天至少預告一個確定的午餐或集合時段，讓重視安全感的旅伴也能安心享受你的探索精神。`
+            ]
+          }
+        }
+      },
+      C: {
+        name: `資訊安全感`,
+        subtitle: `行前功課與攻略細節的飽足門檻`,
+        colorToken: `var(--data-3)`,
+        bands: {
+          low: {
+            range: `4–9 分`,
+            label: `過度蒐集焦慮型（追逐獨角獸資訊）`,
+            badgeClass: `badge-terracotta`,
+            summary: `就算核心訂票已完成，仍覺得攻略沒看完、細節不夠精確，容易把行程寫到分鐘級。`,
+            blindSpot: `容易陷入尋找「獨角獸資訊（Unicorn Information）」的陷阱——總以為再多刷十支影片就能完全消滅旅途變數。然而決策研究指出，超過關鍵門檻後的額外資訊不但不會帶來更好體驗，反而會引發判斷混亂與「前夕確認焦慮」，過度精細的時間表在現場只要晚 10 分鐘就會帶來挫敗感。`,
+            strategies: [
+              `嚴格執行「STOP / LOP / KNOW」停搜原則：當你發現新滑到的文章只是重複已知資訊、沒有新的關鍵風險時（STOP），立刻關閉所有攻略分頁停止搜尋。`,
+              `改用「70% 資訊準備度」核心筆記：一份夠用的 5 天 4 夜筆記只需留下 4 樣東西——機場／跨區大交通、住宿憑證、每日主景點公休日、緊急付款與網卡資訊。街景與即時轉乘交給現場地圖即可。`
+            ]
+          },
+          mid: {
+            range: `10–14 分`,
+            label: `精準實用派（關鍵資訊聚焦型）`,
+            badgeClass: `badge-emerald`,
+            summary: `習慣針對真正會踩雷的節點查資料，查到足夠支撐判斷就停手，並留有臨場空間。`,
+            blindSpot: `整體資訊掌握度相當理想，但當偶然看到少數強烈負評，或臨出發前被朋友推薦新景點時，仍可能因為損失規避心理突然動搖，導致行前清單越加越長，在現場反而陷入「備案太多不知道選哪個」的小型選擇過載。`,
+            strategies: [
+              `用「負評 3 問法」快速過濾雜訊：(1) 這是近期常態還是單一尖峰個案？(2) 它會毀掉我的核心目標嗎？(3) 能靠提早到場避開嗎？過關就不再深挖。`,
+              `實施「選擇架構減法」：每個時段的替代餐廳最多保留 2 間（1 間主力＋1 間順路保底），讓現場做決定不費力。`
+            ]
+          },
+          high: {
+            range: `15–20 分`,
+            label: `極簡直覺行動派（高現場信心型）`,
+            badgeClass: `badge-brass`,
+            summary: `對自身臨場查地圖與解決問題的能力很有把握，不喜歡被事前繁瑣文件束縛。`,
+            blindSpot: `你免除了行前資訊焦慮，但在「旺季、強制預約制場館、或跨區交通班次極少」的國外城市裡，完全不查硬性限制容易在現場付出高昂的時間代價（例如大老遠搭車卻遇特定公休日，或晚餐尖峰時段處處客滿只能在街頭隨便將就）。`,
+            strategies: [
+              `執行「行前 15 分鐘防呆檢查表」：不用寫細部行程表，但出發前三天務必快速核對 4 項硬規定——主景點公休與預約制、機場進市區末班車、當地主流支付方式、旅平險與漫遊開通。`,
+              `建立 1 份「順路口袋地圖」：行前順手在手機地圖釘選 6–8 個有興趣的區域地標或食堂，既保有隨興走逛的自由，又能防止餓肚子時臨時找不到吃的。`
+            ]
+          }
+        }
+      }
+    };
+
+    const PRESET_PROFILES = {
+      cautious: {
+        1: 1, 2: 1, 3: 1, 4: 1,
+        5: 1, 6: 1, 7: 1, 8: 1,
+        9: 1, 10: 1, 11: 1, 12: 1
+      },
+      balanced: {
+        1: 3, 2: 3, 3: 3, 4: 3,
+        5: 3, 6: 3, 7: 3, 8: 3,
+        9: 3, 10: 3, 11: 3, 12: 3
+      },
+      spontaneous: {
+        1: 5, 2: 5, 3: 5, 4: 5,
+        5: 5, 6: 5, 7: 5, 8: 5,
+        9: 5, 10: 5, 11: 5, 12: 5
+      }
+    };
+
+    let appState = {
+      answers: {},
+      currentQIndex: 0,
+      viewMode: `focus`,
+      checklist: {},
+      presetKey: ``,
+      showReview: false
+    };
+
+    function getBandKey(score) {
+      if (score <= 9) return `low`;
+      if (score <= 14) return `mid`;
+      return `high`;
+    }
+
+    function computeScores() {
+      const totals = { A: 0, B: 0, C: 0 };
+      const counts = { A: 0, B: 0, C: 0 };
+      QUESTIONS.forEach(function (q) {
+        const val = appState.answers[q.id];
+        if (typeof val === `number`) {
+          totals[q.dim] += val;
+          counts[q.dim] += 1;
+        }
+      });
+      const totalAnswered = counts.A + counts.B + counts.C;
+      return { totals, counts, totalAnswered };
+    }
+
+    function getArchetype(totals) {
+      const a = getBandKey(totals.A);
+      const b = getBandKey(totals.B);
+      const c = getBandKey(totals.C);
+
+      if (a === `low` && b === `low` && c === `low`) {
+        return {
+          tag: `謹慎精算型`,
+          title: `精算守門員（萬全準備求安心）`,
+          summary: `你對每一分預算與每一小時的旅遊品質都非常認真，但也最容易在「比價過載、擔心失控、狂查資料」的循環裡把行前搞得精疲力竭。你的核心課題不是更努力做功課，而是學會「在 70% 把握時安心按下暫停鍵」。`
+        };
+      }
+      if (a === `high` && b === `high` && c === `high`) {
+        return {
+          tag: `直覺冒險型`,
+          title: `隨興漫遊探險家（當下即風景）`,
+          summary: `你在決策與未知之間自在穿梭，完全不會被選擇過載或臨時突發狀況擊倒，是天生的自由行樂天派。只要行前多花 15 分鐘守住「預約制、公休與末班車」三條硬底線，這趟 5 天 4 夜就會既瀟灑又不踩大雷。`
+        };
+      }
+      if (a === `mid` && b === `mid` && c === `mid`) {
+        return {
+          tag: `平衡彈性型`,
+          title: `中庸彈性領航員（黃金節奏代表）`,
+          summary: `你在安全網與探索欲、查資料與保留空白之間抓到了非常理想的平衡點，是旅伴眼中最可靠的規劃夥伴。唯一要留意的是：出發前先對齊同行者的風險耐受度，就能把中庸彈性發揮到極致。`
+        };
+      }
+      if (a === `low` && (b === `high` || b === `mid`)) {
+        return {
+          tag: `行前糾結 × 現場樂天`,
+          title: `出發前猶豫的探險家`,
+          summary: `一旦踏上旅途你其實很能適應現場變化，但「訂機酒與排清單」的階段卻容易陷入比較焦慮。把 37% 最佳停止法則用在訂房比價上，會立刻幫你省下大量行前內耗。`
+        };
+      }
+      if (a === `high` && b === `low`) {
+        return {
+          tag: `果斷求穩型`,
+          title: `高效安全建築師`,
+          summary: `你做決定非常乾脆，同時偏好明確、穩健、零驚嚇的行程動線。試著在 5 天 4 夜裡刻意排進一段 2 小時的「無固定目的散步」，能讓你在保有掌控感的同時體會自由行的意外驚喜。`
+        };
+      }
+      if (c === `low` && a !== `low`) {
+        return {
+          tag: `資訊求全型`,
+          title: `細節控情報官`,
+          summary: `你平時能做出決定，但總覺得「資料再多查一點才安心」，容易在出發前兩週被海量攻略與零星負評牽著走。練習用 STOP／LOP／KNOW 原則適時關掉手機，你的旅行期待感會大幅提升。`
+        };
+      }
+      if (c === `high` && b === `low`) {
+        return {
+          tag: `少查求穩型`,
+          title: `直覺安穩散步派`,
+          summary: `你不喜歡行前被繁瑣攻略綁住，同時偏好熟悉的節奏與可預期性。建議行前建立一個簡單的「安全口袋地圖」並鎖定交通住宿主軸，就能不用看厚重攻略也玩得踏實。`
+        };
+      }
+      return {
+        tag: `複合光譜型`,
+        title: `動態調適型自由行旅人`,
+        summary: `你在決斷力（${totals.A} 分）、風險承擔（${totals.B} 分）與資訊安全感（${totals.C} 分）上呈現鮮明的個人組合。善用自己分數較高的優勢維度帶動旅程節奏，並針對較低分維度套用下方補強策略，就能發揮最佳表現。`
+      };
+    }
+
+    function buildCustomActionChecklist(totals) {
+      const a = getBandKey(totals.A);
+      const b = getBandKey(totals.B);
+      const c = getBandKey(totals.C);
+
+      const phase1 = [
+        a === `low`
+          ? { id: `p1_a`, text: `訂房與餐廳先寫下 3 條及格線，用「37% 停止法則」在第 4 天後果斷下訂第一間達標選項` }
+          : a === `high`
+            ? { id: `p1_a`, text: `對不可退費的機票與 4 晚住宿強制「冷卻 24 小時」，確認轉乘與退改規則後再刷卡` }
+            : { id: `p1_a`, text: `替餐廳與交通票券比較設定「15 分鐘鬧鐘」，時間到就從手邊前兩名擇一拍板` },
+        c === `low`
+          ? { id: `p1_c`, text: `實行 STOP 停搜原則：只留「交通、住宿、營業日、緊急備援」四項資料後，關閉所有攻略分頁` }
+          : c === `high`
+            ? { id: `p1_c`, text: `花 15 分鐘查完硬限制：必去場館是否需預約、跨區末班車時間、當地國定假日公休` }
+            : { id: `p1_c`, text: `完成「選擇架構減法」：每個時段的替代餐廳只保留 1 間主力＋1 間順路保底` }
+      ];
+
+      const phase2 = [
+        b === `low`
+          ? { id: `p2_b`, text: `在手機裡存好當地叫車 App、飯店外文地址與緊急聯絡卡，建立「最壞也能安全回飯店」的控制感` }
+          : b === `high`
+            ? { id: `p2_b`, text: `確認與旅伴的容錯底線：先預告每天 1 個明確集合或用餐定點，讓偏好穩健的同伴也安心` }
+            : { id: `p2_b`, text: `和旅伴對齊「遇上大雨或臨時公休」的共識：要立刻改室內咖啡廳還是轉往下一站` },
+        { id: `p2_core`, text: `打包只做核心 3 項確認：護照有效期限、當地付款工具（現金＋雙卡備援）、網卡／漫遊開通設定` }
+      ];
+
+      const phase3 = [
+        b === `low`
+          ? { id: `p3_b`, text: `Day 3 或 Day 4 下午刻意保留 2 小時「不排死空白」，用低風險散步累積應變成功經驗` }
+          : { id: `p3_b`, text: `每天僅鎖定 1 個核心大錨點，前後時段視當天體力與天氣彈性加減，不硬追清單` },
+        a === `low`
+          ? { id: `p3_a`, text: `出發後完全停止滑比價或飯店評價頁面，專心享受已拍板定案的 5 天 4 夜風景` }
+          : { id: `p3_a`, text: `遇到臨時排隊超過預期時，立即套用事先定好的二階原則換成口袋名單，不讓情緒卡住半天` }
+      ];
+
+      return [
+        { phaseTitle: `行前 3 週｜大架構與停損`, items: phase1 },
+        { phaseTitle: `出發前 3 天｜防呆與共識`, items: phase2 },
+        { phaseTitle: `旅途現場｜節奏與應變`, items: phase3 }
+      ];
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Safe ignore if sandbox rejects */
+        }
+      }
+    }
+
+    function renderProgressBar() {
+      const { totalAnswered } = computeScores();
+      const countEl = document.getElementById(`progress-count`);
+      if (countEl) {
+        countEl.textContent = `${totalAnswered} / 12 題`;
+      }
+      const track = document.getElementById(`progress-track`);
+      if (!track) return;
+
+      track.innerHTML = QUESTIONS.map(function (q, idx) {
+        const answered = typeof appState.answers[q.id] === `number`;
+        const dimClass = answered ? `is-answered-${q.dim.toLowerCase()}` : ``;
+        const currClass = idx === appState.currentQIndex && appState.viewMode === `focus` ? `is-current` : ``;
+        return `<button type="button" class="progress-pip ${dimClass} ${currClass}" aria-label="跳至第 ${q.id} 題：${q.title}" title="第 ${q.id} 題（${q.dimName}）" onclick="goToQuestion(${idx})"></button>`;
+      }).join(``);
+    }
+
+    function renderSideNav() {
+      const dims = [`A`, `B`, `C`];
+      dims.forEach(function (dim) {
+        const container = document.getElementById(`nav-pills-${dim.toLowerCase()}`);
+        const countLabel = document.getElementById(`nav-count-${dim.toLowerCase()}`);
+        if (!container) return;
+
+        const qs = QUESTIONS.filter(function (q) { return q.dim === dim; });
+        let dimDone = 0;
+        container.innerHTML = qs.map(function (q) {
+          const idx = QUESTIONS.findIndex(function (item) { return item.id === q.id; });
+          const isAnswered = typeof appState.answers[q.id] === `number`;
+          if (isAnswered) dimDone += 1;
+          const isActive = idx === appState.currentQIndex;
+          const classes = [`q-pill`, isAnswered ? `is-answered` : ``, isActive ? `is-active` : ``].join(` `).trim();
+          return `<button type="button" class="${classes}" onclick="goToQuestion(${idx})" aria-label="第 ${q.id} 題">Q${q.id}</button>`;
+        }).join(``);
+
+        if (countLabel) {
+          countLabel.textContent = `${dimDone}/4`;
+        }
+      });
+    }
+
+    function getDimBadgeClass(dim) {
+      if (dim === `A`) return `badge-terracotta`;
+      if (dim === `B`) return `badge-emerald`;
+      return `badge-brass`;
+    }
+
+    function renderFocusStage() {
+      const stage = document.getElementById(`question-stage`);
+      if (!stage) return;
+
+      const q = QUESTIONS[appState.currentQIndex];
+      if (!q) return;
+
+      const selectedVal = appState.answers[q.id];
+      const { totalAnswered } = computeScores();
+      const isLast = appState.currentQIndex === QUESTIONS.length - 1;
+      const keyLetters = [`1`, `2`, `3`];
+
+      const optionsHtml = q.options.map(function (opt, oIdx) {
+        const isSel = selectedVal === opt.score;
+        return `
+          <button type="button" class="option-card ${isSel ? `is-selected` : ``}" onclick="selectOption(${q.id}, ${opt.score})" aria-pressed="${isSel ? `true` : `false`}">
+            <span class="option-key">${keyLetters[oIdx]}</span>
+            <span class="option-text">${opt.text}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const nextButtonHtml = isLast
+        ? (totalAnswered === 12
+          ? `<button type="button" class="btn btn-primary" onclick="scrollToResults()">查看我的診斷報告</button>`
+          : `<button type="button" class="btn btn-primary" onclick="jumpToNextUnanswered()">前往未作答題目</button>`)
+        : `<button type="button" class="btn btn-primary" onclick="nextQuestion()">下一題</button>`;
+
+      stage.innerHTML = `
+        <div class="q-meta-row">
+          <span class="${getDimBadgeClass(q.dim)}">維度 ${q.dim}｜${q.dimName}</span>
+          <span class="q-number-label">第 ${q.id} / 12 題</span>
+        </div>
+        <div>
+          <h2 class="q-title">${q.title}</h2>
+        </div>
+        <p class="q-scenario">${q.scenario}</p>
+        <div class="options-list" role="group" aria-label="第 ${q.id} 題選項">
+          ${optionsHtml}
+        </div>
+        <div class="stage-footer">
+          <div class="stage-nav-group">
+            <button type="button" class="btn btn-secondary" onclick="prevQuestion()" ${appState.currentQIndex === 0 ? `disabled` : ``}>上一題</button>
+            ${nextButtonHtml}
+          </div>
+          ${totalAnswered === 12 && !isLast ? `<button type="button" class="btn btn-ghost is-active" onclick="scrollToResults()">已完成 12 題・跳至診斷報告</button>` : ``}
+        </div>
+      `;
+    }
+
+    function renderAllWorkspace() {
+      const container = document.getElementById(`all-workspace`);
+      if (!container) return;
+
+      let html = ``;
+      let lastDim = ``;
+      const keyLetters = [`1`, `2`, `3`];
+
+      QUESTIONS.forEach(function (q) {
+        if (q.dim !== lastDim) {
+          lastDim = q.dim;
+          const info = DIMENSION_CONTENT[q.dim];
+          html += `<div class="dim-section-divider"><span class="dim-dot dim-dot-${q.dim.toLowerCase()}"></span>維度 ${q.dim}｜${info.name}（${info.subtitle}）</div>`;
+        }
+        const selectedVal = appState.answers[q.id];
+        const optionsHtml = q.options.map(function (opt, oIdx) {
+          const isSel = selectedVal === opt.score;
+          return `
+            <button type="button" class="option-card ${isSel ? `is-selected` : ``}" onclick="selectOptionInAllMode(${q.id}, ${opt.score})" aria-pressed="${isSel ? `true` : `false`}">
+              <span class="option-key">${keyLetters[oIdx]}</span>
+              <span class="option-text">${opt.text}</span>
+            </button>
+          `;
+        }).join(``);
+
+        html += `
+          <article class="question-stage" id="all-q-${q.id}">
+            <div class="q-meta-row">
+              <span class="${getDimBadgeClass(q.dim)}">第 ${q.id} 題｜${q.dimName}</span>
+              <span class="q-number-label">${typeof selectedVal === `number` ? `已作答` : `尚未作答`}</span>
+            </div>
+            <h2 class="q-title">${q.title}</h2>
+            <p class="q-scenario">${q.scenario}</p>
+            <div class="options-list" role="group" aria-label="第 ${q.id} 題選項">${optionsHtml}</div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderRadarSvg(totals) {
+      const svg = document.getElementById(`radar-svg`);
+      if (!svg) return;
+
+      const cx = 160;
+      const cy = 152;
+      const maxR = 96;
+
+      // Angles for A (top -90deg), B (bottom-right 30deg), C (bottom-left 150deg)
+      const angles = [
+        -Math.PI / 2,
+        Math.PI / 6,
+        (5 * Math.PI) / 6
+      ];
+
+      function pointAt(val, angle) {
+        const norm = Math.max(0, Math.min(1, (val - 4) / 16));
+        const r = 18 + norm * (maxR - 18);
+        return {
+          x: (cx + r * Math.cos(angle)).toFixed(1),
+          y: (cy + r * Math.sin(angle)).toFixed(1)
+        };
+      }
+
+      function ringPolygon(val) {
+        return angles.map(function (ang) {
+          const p = pointAt(val, ang);
+          return `${p.x},${p.y}`;
+        }).join(` `);
+      }
+
+      const pA = pointAt(totals.A, angles[0]);
+      const pB = pointAt(totals.B, angles[1]);
+      const pC = pointAt(totals.C, angles[2]);
+      const outerA = pointAt(20, angles[0]);
+      const outerB = pointAt(20, angles[1]);
+      const outerC = pointAt(20, angles[2]);
+
+      svg.innerHTML = `
+        <polygon points="${ringPolygon(20)}" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></polygon>
+        <polygon points="${ringPolygon(14)}" fill="none" stroke="var(--outline)" stroke-dasharray="3 3" stroke-width="1"></polygon>
+        <polygon points="${ringPolygon(9)}" fill="none" stroke="var(--outline-variant)" stroke-dasharray="2 3" stroke-width="1"></polygon>
+        <line x1="${cx}" y1="${cy}" x2="${outerA.x}" y2="${outerA.y}" stroke="var(--outline-variant)" stroke-width="1"></line>
+        <line x1="${cx}" y1="${cy}" x2="${outerB.x}" y2="${outerB.y}" stroke="var(--outline-variant)" stroke-width="1"></line>
+        <line x1="${cx}" y1="${cy}" x2="${outerC.x}" y2="${outerC.y}" stroke="var(--outline-variant)" stroke-width="1"></line>
+        <polygon points="${pA.x},${pA.y} ${pB.x},${pB.y} ${pC.x},${pC.y}" fill="var(--primary-container)" fill-opacity="0.72" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"></polygon>
+        <circle cx="${pA.x}" cy="${pA.y}" r="5.5" fill="var(--data-1)" stroke="var(--on-primary)" stroke-width="2"></circle>
+        <circle cx="${pB.x}" cy="${pB.y}" r="5.5" fill="var(--data-2)" stroke="var(--on-primary)" stroke-width="2"></circle>
+        <circle cx="${pC.x}" cy="${pC.y}" r="5.5" fill="var(--data-3)" stroke="var(--on-primary)" stroke-width="2"></circle>
+        <text x="${cx}" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">A 決斷力 (${totals.A})</text>
+        <text x="266" y="226" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">B 風險承擔 (${totals.B})</text>
+        <text x="54" y="226" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">C 資訊安全 (${totals.C})</text>
+        <text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5">4–20 分</text>
+      `;
+    }
+
+    function renderResults() {
+      const { totals, totalAnswered } = computeScores();
+      const pendingEl = document.getElementById(`results-pending`);
+      const populatedEl = document.getElementById(`results-populated`);
+      const pendingText = document.getElementById(`pending-text`);
+
+      if (totalAnswered < 12) {
+        if (pendingEl) pendingEl.classList.remove(`is-hidden`);
+        if (populatedEl) populatedEl.classList.add(`is-hidden`);
+        if (pendingText) {
+          pendingText.textContent = `目前尚有 ${12 - totalAnswered} 題未作答。請依直覺選出最貼近你規劃「5天4夜國外自由行」的真實習慣，完成後系統將自動計算 A、B、C 三大維度總分（4–9、10–14、15–20 分區間），並提供心理盲點解析與行前補強建議。`;
+        }
+        return;
+      }
+
+      if (pendingEl) pendingEl.classList.add(`is-hidden`);
+      if (populatedEl) populatedEl.classList.remove(`is-hidden`);
+
+      // Archetype Banner
+      const archetype = getArchetype(totals);
+      const tagEl = document.getElementById(`archetype-tag`);
+      const titleEl = document.getElementById(`archetype-title`);
+      const summaryEl = document.getElementById(`archetype-summary`);
+      if (tagEl) tagEl.textContent = archetype.tag;
+      if (titleEl) titleEl.textContent = archetype.title;
+      if (summaryEl) summaryEl.textContent = archetype.summary;
+
+      // Lowest score dimension gets featured highlight
+      const dims = [`A`, `B`, `C`];
+      let minDim = `A`;
+      dims.forEach(function (d) {
+        if (totals[d] < totals[minDim]) minDim = d;
+      });
+
+      // Score Tiles
+      const tilesGrid = document.getElementById(`score-tiles-grid`);
+      if (tilesGrid) {
+        tilesGrid.innerHTML = dims.map(function (d) {
+          const score = totals[d];
+          const bandKey = getBandKey(score);
+          const content = DIMENSION_CONTENT[d];
+          const band = content.bands[bandKey];
+          const featuredClass = d === minDim ? `is-featured` : ``;
+          return `
+            <article class="arch-card ${featuredClass}">
+              <div class="arch-kicker">維度 ${d} · ${band.range} 區間</div>
+              <h3 class="arch-title">${content.name}</h3>
+              <div class="arch-figure">${score} <small>/ 20 分</small></div>
+              <span class="${band.badgeClass}">${band.label}</span>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      // Radar + Spectrum Bars
+      renderRadarSvg(totals);
+      const spectrumList = document.getElementById(`spectrum-list`);
+      if (spectrumList) {
+        spectrumList.innerHTML = dims.map(function (d) {
+          const score = totals[d];
+          const pct = Math.max(2, Math.min(98, ((score - 4) / 16) * 100));
+          const band = DIMENSION_CONTENT[d].bands[getBandKey(score)];
+          return `
+            <div class="spectrum-item">
+              <div class="spectrum-head">
+                <span class="spectrum-name">維度 ${d}｜${DIMENSION_CONTENT[d].name} · ${band.label}</span>
+                <span class="spectrum-score">${score} 分</span>
+              </div>
+              <div class="spectrum-track" aria-label="${DIMENSION_CONTENT[d].name} 得分 ${score} 分">
+                <div class="zone-low"></div>
+                <div class="zone-mid"></div>
+                <div class="zone-high"></div>
+                <div class="spectrum-marker marker-${d.toLowerCase()}" style="left: ${pct.toFixed(1)}%;"></div>
+              </div>
+              <div class="spectrum-ticks">
+                <span>4–9 分（保守緊繃）</span>
+                <span>10–14 分（中庸彈性）</span>
+                <span>15–20 分（果斷開放）</span>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      // Detailed Dimension Breakdown Cards
+      const analysisStack = document.getElementById(`analysis-stack`);
+      if (analysisStack) {
+        analysisStack.innerHTML = dims.map(function (d) {
+          const score = totals[d];
+          const bandKey = getBandKey(score);
+          const dimInfo = DIMENSION_CONTENT[d];
+          const activeBand = dimInfo.bands[bandKey];
+          const strategiesHtml = activeBand.strategies.map(function (s) {
+            return `<li>${s}</li>`;
+          }).join(``);
+
+          const bandRowsHtml = [`low`, `mid`, `high`].map(function (bk) {
+            const b = dimInfo.bands[bk];
+            const isCur = bk === bandKey;
+            return `
+              <tr class="${isCur ? `is-current-row` : ``}">
+                <td>${b.range}</td>
+                <td>${b.label}${isCur ? `（你的位置）` : ``}</td>
+                <td>${b.summary}</td>
+              </tr>
+            `;
+          }).join(``);
+
+          return `
+            <article class="analysis-card">
+              <div class="analysis-header">
+                <div class="analysis-title-group">
+                  <h3 class="analysis-title">維度 ${d}｜${dimInfo.name}</h3>
+                  <span class="${activeBand.badgeClass}">${activeBand.range}｜${activeBand.label}</span>
+                </div>
+                <span class="analysis-score-pill">${score} / 20 分</span>
+              </div>
+              <p class="arch-desc" style="margin: 0;">${activeBand.summary}</p>
+              <div class="analysis-columns">
+                <div class="insight-box">
+                  <h4 class="insight-heading">心理盲點解析</h4>
+                  <p>${activeBand.blindSpot}</p>
+                </div>
+                <div class="insight-box is-strategy">
+                  <h4 class="insight-heading">5天4夜實戰補強策略</h4>
+                  <ul>${strategiesHtml}</ul>
+                </div>
+              </div>
+              <details class="band-disclosure">
+                <summary>查看本維度三個分數區間完整對照（4–9 / 10–14 / 15–20）▾</summary>
+                <table class="band-table">
+                  <thead>
+                    <tr>
+                      <th>分數區間</th>
+                      <th>狀態定位</th>
+                      <th>規劃特徵摘要</th>
+                    </tr>
+                  </thead>
+                  <tbody>${bandRowsHtml}</tbody>
+                </table>
+              </details>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      // Action Checklist
+      const phases = buildCustomActionChecklist(totals);
+      const checklistGrid = document.getElementById(`action-checklist-grid`);
+      let totalChecks = 0;
+      let doneChecks = 0;
+
+      if (checklistGrid) {
+        checklistGrid.innerHTML = phases.map(function (ph) {
+          const itemsHtml = ph.items.map(function (item) {
+            totalChecks += 1;
+            const checked = Boolean(appState.checklist[item.id]);
+            if (checked) doneChecks += 1;
+            return `
+              <label class="check-item ${checked ? `is-done` : ``}">
+                <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleActionCheck('${item.id}', this.checked)">
+                <span>${item.text}</span>
+              </label>
+            `;
+          }).join(``);
+          return `
+            <div class="phase-card">
+              <h3 class="phase-title">${ph.phaseTitle}</h3>
+              ${itemsHtml}
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const checkBadge = document.getElementById(`checklist-progress-badge`);
+      if (checkBadge) {
+        checkBadge.textContent = `已完成 ${doneChecks} / ${totalChecks}`;
+      }
+
+      // Review Table
+      renderReviewTable();
+    }
+
+    function renderReviewTable() {
+      const tbody = document.getElementById(`review-table-body`);
+      const wrap = document.getElementById(`review-table-wrap`);
+      const toggleBtn = document.getElementById(`toggle-review-btn`);
+      if (wrap && toggleBtn) {
+        if (appState.showReview) {
+          wrap.classList.remove(`is-hidden`);
+          toggleBtn.textContent = `收合 12 題明細`;
+        } else {
+          wrap.classList.add(`is-hidden`);
+          toggleBtn.textContent = `展開 12 題明細`;
+        }
+      }
+      if (!tbody) return;
+
+      tbody.innerHTML = QUESTIONS.map(function (q, idx) {
+        const val = appState.answers[q.id];
+        const chosenOpt = q.options.find(function (o) { return o.score === val; });
+        return `
+          <tr>
+            <td>Q${q.id}</td>
+            <td>${q.dim} ${q.dimName}</td>
+            <td>${q.title}</td>
+            <td>${chosenOpt ? chosenOpt.text : `尚未作答`}</td>
+            <td><span class="score-chip">${typeof val === `number` ? `${val} 分` : `—`}</span></td>
+            <td><button type="button" class="btn btn-ghost" onclick="editFromReview(${idx})">調整</button></td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function renderAll() {
+      renderProgressBar();
+      renderSideNav();
+
+      const focusWs = document.getElementById(`focus-workspace`);
+      const allWs = document.getElementById(`all-workspace`);
+      const focusBtn = document.getElementById(`mode-focus-btn`);
+      const allBtn = document.getElementById(`mode-all-btn`);
+      const presetSelect = document.getElementById(`preset-select`);
+
+      if (presetSelect) {
+        presetSelect.value = appState.presetKey || ``;
+      }
+
+      if (appState.viewMode === `all`) {
+        if (focusWs) focusWs.classList.add(`is-hidden`);
+        if (allWs) allWs.classList.remove(`is-hidden`);
+        if (focusBtn) focusBtn.classList.remove(`is-active`);
+        if (allBtn) allBtn.classList.add(`is-active`);
+        renderAllWorkspace();
+      } else {
+        if (focusWs) focusWs.classList.remove(`is-hidden`);
+        if (allWs) allWs.classList.add(`is-hidden`);
+        if (focusBtn) focusBtn.classList.add(`is-active`);
+        if (allBtn) allBtn.classList.remove(`is-active`);
+        renderFocusStage();
+      }
+
+      renderResults();
+    }
+
+    function selectOption(questionId, score) {
+      appState.answers[questionId] = score;
+      appState.presetKey = ``;
+      const { totalAnswered } = computeScores();
+
+      // Auto-advance slightly if unanswered items remain and not on last question
+      const currentIdx = QUESTIONS.findIndex(function (q) { return q.id === questionId; });
+      if (currentIdx >= 0 && currentIdx < QUESTIONS.length - 1 && totalAnswered < 12) {
+        const nextUnanswered = QUESTIONS.findIndex(function (q, i) {
+          return i > currentIdx && typeof appState.answers[q.id] !== `number`;
+        });
+        if (nextUnanswered !== -1) {
+          appState.currentQIndex = nextUnanswered;
+        } else {
+          appState.currentQIndex = currentIdx + 1;
+        }
+      }
+
+      renderAll();
+      persistState();
+
+      if (totalAnswered === 12) {
+        scrollToResults();
+      }
+    }
+
+    function selectOptionInAllMode(questionId, score) {
+      appState.answers[questionId] = score;
+      appState.presetKey = ``;
+      renderAll();
+      persistState();
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      appState.currentQIndex = idx;
+      if (appState.viewMode === `all`) {
+        const el = document.getElementById(`all-q-${QUESTIONS[idx].id}`);
+        if (el) el.scrollIntoView({ behavior: `smooth`, block: `center` });
+      } else {
+        renderAll();
+      }
+      persistState();
+    }
+
+    function prevQuestion() {
+      if (appState.currentQIndex > 0) {
+        appState.currentQIndex -= 1;
+        renderAll();
+        persistState();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.currentQIndex < QUESTIONS.length - 1) {
+        appState.currentQIndex += 1;
+        renderAll();
+        persistState();
+      }
+    }
+
+    function jumpToNextUnanswered() {
+      const idx = QUESTIONS.findIndex(function (q) { return typeof appState.answers[q.id] !== `number`; });
+      if (idx !== -1) {
+        appState.currentQIndex = idx;
+        if (appState.viewMode === `all`) {
+          const el = document.getElementById(`all-q-${QUESTIONS[idx].id}`);
+          if (el) el.scrollIntoView({ behavior: `smooth`, block: `center` });
+        } else {
+          renderAll();
+          const stage = document.getElementById(`question-stage`);
+          if (stage) stage.scrollIntoView({ behavior: `smooth`, block: `center` });
+        }
+        persistState();
+      }
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      renderAll();
+      persistState();
+    }
+
+    function loadPresetProfile(key) {
+      if (!key || !PRESET_PROFILES[key]) {
+        appState.presetKey = ``;
+        renderAll();
+        persistState();
+        return;
+      }
+      appState.answers = Object.assign({}, PRESET_PROFILES[key]);
+      appState.presetKey = key;
+      appState.checklist = {};
+      renderAll();
+      persistState();
+      scrollToResults();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認重設`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重新測驗`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重新測驗`;
+      appState.answers = {};
+      appState.currentQIndex = 0;
+      appState.checklist = {};
+      appState.presetKey = ``;
+      appState.showReview = false;
+      renderAll();
+      persistState();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function toggleActionCheck(itemId, checked) {
+      appState.checklist[itemId] = checked;
+      renderResults();
+      persistState();
+    }
+
+    function toggleReviewTable() {
+      appState.showReview = !appState.showReview;
+      renderReviewTable();
+      persistState();
+    }
+
+    function editFromReview(idx) {
+      appState.viewMode = `focus`;
+      appState.currentQIndex = idx;
+      renderAll();
+      persistState();
+      const stage = document.getElementById(`question-stage`);
+      if (stage) stage.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+
+    function scrollToResults() {
+      const target = document.getElementById(`results-section`);
+      if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function buildReportPlainText() {
+      const { totals } = computeScores();
+      const arch = getArchetype(totals);
+      const dims = [`A`, `B`, `C`];
+      const lines = [
+        `旅遊規劃實戰情境自我測試｜5天4夜國外自由行診斷報告`,
+        `==================================================`,
+        `綜合決策原型：${arch.title}（${arch.tag}）`,
+        `${arch.summary}`,
+        ``,
+        `三大維度得分：`,
+        ...dims.map(function (d) {
+          const info = DIMENSION_CONTENT[d];
+          const band = info.bands[getBandKey(totals[d])];
+          return `・維度 ${d}（${info.name}）：${totals[d]} / 20 分｜${band.range}「${band.label}」`;
+        }),
+        ``
+      ];
+
+      dims.forEach(function (d) {
+        const info = DIMENSION_CONTENT[d];
+        const band = info.bands[getBandKey(totals[d])];
+        lines.push(`【維度 ${d}：${info.name}】`);
+        lines.push(`心理盲點：${band.blindSpot}`);
+        lines.push(`補強策略：`);
+        band.strategies.forEach(function (s, i) {
+          lines.push(`  ${i + 1}. ${s}`);
+        });
+        lines.push(``);
+      });
+
+      return lines.join(`\n`);
+    }
+
+    function downloadReport() {
+      const text = buildReportPlainText();
+      const status = document.getElementById(`export-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `travel-planning-self-test-report.txt`
+        });
+        if (status) status.textContent = `已觸發診斷報告下載！`;
+      } else {
+        const blob = new Blob([text], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `travel-planning-self-test-report.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+        if (status) status.textContent = `已下載診斷報告！`;
+      }
+    }
+
+    function copyReportSummary() {
+      const text = buildReportPlainText();
+      const status = document.getElementById(`export-status`);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (status) status.textContent = `已複製完整診斷摘要到剪貼簿！`;
+        }).catch(function () {
+          if (status) status.textContent = `無法自動複製，請改用「匯出個人診斷報告 (.txt)」保存。`;
+        });
+      } else if (status) {
+        status.textContent = `目前環境不支援剪貼簿，請點選「匯出個人診斷報告 (.txt)」保存。`;
+      }
+    }
+
+    function handleKeyShortcuts(e) {
+      if (appState.viewMode !== `focus`) return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : ``;
+      if (tag === `input` || tag === `select` || tag === `textarea`) return;
+
+      const q = QUESTIONS[appState.currentQIndex];
+      if (!q) return;
+
+      if (e.key === `1` || e.key === `2` || e.key === `3`) {
+        const idx = Number(e.key) - 1;
+        if (q.options[idx]) {
+          selectOption(q.id, q.options[idx].score);
+        }
+      } else if (e.key === `ArrowLeft`) {
+        prevQuestion();
+      } else if (e.key === `ArrowRight`) {
+        nextQuestion();
+      }
+    }
+
+    async function initApp() {
+      document.addEventListener(`keydown`, handleKeyShortcuts);
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              answers: saved.answers && typeof saved.answers === `object` ? saved.answers : {},
+              currentQIndex: typeof saved.currentQIndex === `number` ? saved.currentQIndex : 0,
+              viewMode: saved.viewMode === `all` ? `all` : `focus`,
+              checklist: saved.checklist && typeof saved.checklist === `object` ? saved.checklist : {},
+              presetKey: typeof saved.presetKey === `string` ? saved.presetKey : ``,
+              showReview: Boolean(saved.showReview)
+            };
+          }
+        } catch (err) {
+          /* Start fresh on read failure */
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
